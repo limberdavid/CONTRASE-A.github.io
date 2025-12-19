@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIMBER | Generador de Contraseñas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>LIMBER</h1>
+</header>
+
+<main class="container">
+    <section class="card">
+
+        <h2>🔐 Generador de Contraseñas</h2>
+        <p class="subtitle">Crea contraseñas seguras en segundos</p>
+
+        <div class="password-box">
+            <input type="text" id="passwordOutput" readonly placeholder="Genera una contraseña">
+            <button id="copyBtn">📋</button>
+        </div>
+
+        <div class="strength">
+            <div class="strength-bar" id="strengthBar"></div>
+        </div>
+        <p id="strengthText" class="strength-text">Fuerza: -</p>
+
+        <form id="generatorForm">
+
+            <div class="range-group">
+                <label>Longitud: <span id="lengthValue">12</span></label>
+                <input type="range" id="length" min="4" max="32" value="12">
+            </div>
+
+            <div class="options">
+                <label><input type="checkbox" id="uppercase" checked> Mayúsculas</label>
+                <label><input type="checkbox" id="lowercase" checked> Minúsculas</label>
+                <label><input type="checkbox" id="numbers" checked> Números</label>
+                <label><input type="checkbox" id="symbols"> Símbolos</label>
+            </div>
+
+            <button type="submit" class="btn-generate">Generar Contraseña</button>
+
+        </form>
+
+        <section class="history">
+            <h3>Historial</h3>
+            <div id="historyList"></div>
+            <button id="clearHistoryBtn" class="btn-clear">Limpiar Historial</button>
+        </section>
+
+    </section>
+</main>
+
+<div class="toast" id="toast">Copiado</div>
+
+<script src="script.js"></script>
+</body>
+</html>
